@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Axel Keys: исправляет опечатки в Windows</title>
+<meta name="description" content="Бесплатная программа для Windows: исправляет опечатки, раскладку и пробелы, дописывает слова. Текст не покидает компьютер.">
+<meta property="og:title" content="Axel Keys">
+<meta property="og:description" content="Т9 для Windows: исправляет опечатки и дописывает слова. Бесплатно.">
+<meta property="og:url" content="https://axelsadovv.github.io/axelkeys/">
+<meta property="og:image" content="https://axelsadovv.github.io/axelkeys/app.jpg">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#050505;color:#fff;font:16px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#silk{position:fixed;inset:0;width:100%;height:100lvh;background:linear-gradient(120deg,#050505,#2a2a2a 45%,#080808 70%,#1c1c1c)}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.35) 45%,transparent 70%)}
+main{position:relative;min-height:100vh;min-height:100dvh;max-width:1240px;margin:auto;padding:clamp(14px,3vh,32px) clamp(16px,3vw,40px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(10px,2.4vh,28px)}
+.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(0,0,0,.42) 38%,rgba(0,0,0,.5));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.14) 35%,rgba(255,255,255,.1) 65%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px}
+.brand img{width:38px;height:38px}
+nav{display:flex;gap:10px}
+.pill,.brand{white-space:nowrap}
+.pill{border-radius:99px;padding:10px 20px;font-size:15px;transition:background .2s}
+.pill:hover{background-color:rgba(255,255,255,.14)}
+.mid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+h1{font-size:clamp(32px,min(4.6vw,8vh),62px);line-height:1.06;letter-spacing:-.025em;font-weight:650;text-wrap:balance}
+.lead{color:#c4c4c4;font-size:clamp(15px,2.3vh,19px);margin:clamp(10px,2vh,20px) 0 clamp(14px,3vh,30px);max-width:33em}
+.get{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#000;border-radius:99px;padding:15px 30px;font-weight:600;font-size:17px;transition:transform .2s,box-shadow .2s;box-shadow:0 0 34px rgba(255,255,255,.2)}
+.dl:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(255,255,255,.36)}
+.dl:active{transform:none}
+.note{color:#a9a9a9;font-size:14px}
+.hint{color:#a9a9a9;font-size:13.5px;margin-top:clamp(10px,2vh,18px);max-width:37em}
+.right{display:grid;gap:clamp(10px,2vh,18px);min-width:0}
+.demo{padding:clamp(14px,2.6vh,26px) 28px;min-height:clamp(84px,15vh,130px);display:flex;align-items:center;justify-content:center;font-size:clamp(22px,min(2.7vw,5vh),36px);white-space:nowrap}
+.demo .w{display:inline-block;white-space:pre}
+.demo .l{display:inline-block}
+.demo .fix .l{animation:glow .95s both;animation-delay:calc(var(--i)*45ms)}
+@keyframes glow{0%{color:#fff}25%{color:#5cc8ff;text-shadow:0 0 18px #2f8dff,0 0 5px #67d4ff}60%{color:#a89bff;text-shadow:0 0 14px #6b4dff}100%{color:#fff;text-shadow:none}}
+.caret{width:2px;height:1.15em;background:#fff;margin-left:3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.shot{display:block;text-align:left;padding:9px;border-radius:20px;transition:transform .25s;width:100%}
+.shot:hover{transform:translateY(-3px)}
+.shot video{display:block;width:100%;height:auto;aspect-ratio:1080/740;object-fit:cover;object-position:top;border-radius:13px}
+.shot b{display:block;font-weight:600;font-size:15px;padding:9px 7px 0}
+.shot span{display:block;color:#b0b0b0;font-size:13px;padding:0 7px 4px}
+footer{display:flex;justify-content:space-between;gap:20px;color:#a9a9a9;font-size:13.5px}
+footer ul{display:flex;gap:26px;list-style:none;padding:0}
+dialog{margin:auto;border:0;padding:0;background:none;color:#fff;max-width:min(94vw,160vh)}
+dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+dialog video{display:block;width:auto;height:auto;max-width:100%;max-height:82dvh;border-radius:16px}
+dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;font-size:15px}
+@media (max-width:860px){
+ main{gap:22px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+ .pill{padding:9px 14px;font-size:14px}nav{gap:8px}
+ .mid{grid-template-columns:1fr;align-content:center;gap:16px}
+ h1{font-size:clamp(27px,8.6vw,44px)}
+ .lead{font-size:15px;margin:8px 0 14px}
+ .dl{width:100%;padding:14px}.get{gap:8px;justify-content:center}
+ .demo{min-height:0;font-size:clamp(20px,6vw,30px)}
+ .hint,footer ul{display:none} footer{justify-content:center;text-align:center}
+ .shot video{aspect-ratio:16/9}.shot span{display:none}.shot b{font-size:13.5px;padding:7px 5px 2px}
+}
+@media (max-height:760px) and (min-width:861px){.hint:not(.old){display:none}.shot video{aspect-ratio:16/8}h1{font-size:clamp(30px,6.6vh,50px)}}
+@media (max-height:600px) and (min-width:861px){.shot span,.hint{display:none}.shot video{aspect-ratio:16/7}}
+@media (max-width:360px){.pill{padding:8px 10px;font-size:13px}.brand{gap:8px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="silk" aria-hidden="true"></canvas>
+<main>
+ <header>
+  <div class="brand"><img src="icon.png" alt="">Axel Keys</div>
+  <nav><a class="pill glass" href="https://github.com/axelsadovv/Axel-Keys" target="_blank" rel="noopener">Код</a><a class="pill glass" href="https://t.me/AxelTech9" target="_blank" rel="noopener">Telegram-канал</a></nav>
+ </header>
+ <section class="mid">
+  <div>
+   <h1>Пишите быстро. Опечатки исправятся сами</h1>
+   <p class="lead">Axel Keys исправляет опечатки, раскладку и случайные пробелы и дописывает слова в программах Windows. Обновляется сама, а ваш текст не покидает компьютер.</p>
+   <div class="get">
+    <a class="dl" id="dl" href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe">Скачать бесплатно</a>
+    <span class="note" id="note">Windows 10 и 11, 57 МБ</span>
+   </div>
+   <p class="hint old">Стоит версия до 1.8? Запустите новую поверх неё один раз: дальше обновления придут сами, настройки останутся.</p>
+   <p class="hint">Файл не подписан, поэтому Windows может показать предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
+  </div>
+  <div class="right">
+   <div class="demo glass" role="img" aria-label="Пример: прмвте как дкла превращается в Привет как дела"><span id="text"></span><i class="caret"></i></div>
+   <button class="shot glass" aria-label="Увеличить демонстрацию программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="metadata" width="1080" height="740"></video><b>Всё под вас</b><span>Тренировка, исправления, звуки и настройки</span></button>
+  </div>
+ </section>
+ <footer><ul><li>Пароли не читает</li><li>В играх только звук клавиш</li><li>Без рекламы и регистрации</li></ul><span>© 2026 Axel. Версия 1.8</span></footer>
+</main>
+<dialog id="big" aria-label="Демонстрация программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="none" width="1080" height="740"></video><p>Axel Keys 1.8</p></dialog>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+// phones cannot run the program: offer the link instead
+if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){
+  const b=$('#dl');b.textContent='Отправить ссылку на компьютер';$('#note').textContent='Программа для Windows 10 и 11'
+  b.href=location.href;b.onclick=async e=>{e.preventDefault();const url=location.href.split('#')[0]
+    try{if(navigator.share)await navigator.share({title:'Axel Keys',url});else{await navigator.clipboard.writeText(url);b.textContent='Ссылка скопирована'}}catch(x){if(x.name!='AbortError')$('#note').textContent=url}}}
+const big=$('#big'),small=$('.shot video'),large=$('#big video')
+if(!calm)small.play().catch(()=>{})
+$('.shot').onclick=()=>{big.showModal();small.pause();large.currentTime=small.currentTime;large.play().catch(()=>{})}
+big.onclick=()=>big.close()
+big.onclose=()=>{large.pause();if(!calm)small.play().catch(()=>{})}
+// typing demo
+const lines=[[['прмвте','Привет'],['как','как'],['дкла','дела']],[['безотвецтвенный','Безответственный']],[['ghbdtn','Привет'],['vbh','мир']]]
+const out=$('#text'),wait=t=>new Promise(r=>setTimeout(r,t))
+out.style.whiteSpace='pre'
+if(calm)out.textContent='Привет как дела'
+else(async()=>{for(let n=0;;n=(n+1)%lines.length){out.textContent='';await wait(500)
+  for(const[a,b]of lines[n]){const w=document.createElement('span');w.className='w';out.append(w)
+    for(const c of a){w.textContent+=c;await wait(85)}
+    await wait(130)
+    if(a!=b){w.innerHTML=[...b].map((c,i)=>`<span class="l" style="--i:${i}">${c}</span>`).join('');w.classList.add('fix')}
+    out.append(' ');await wait(330)}
+  await wait(2300)}})()
+// silk background
+const c=$('#silk'),g=c.getContext('webgl',{antialias:false,powerPreference:'low-power'})
+if(g){const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);return x},p=g.createProgram()
+g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'))
+g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r;uniform float t;
+void main(){vec2 p=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);p=mat2(.8,.6,-.6,.8)*p*.75;
+for(float i=1.;i<5.;i++){p.x+=.62/i*sin(i*1.5*p.y+t*.5+i*1.7);p.y+=.5/i*cos(i*1.3*p.x+t*.4+i*.9);}
+float f=sin(p.x*1.6+p.y*1.1),v=pow(.5+.5*f,3.)*.30+pow(1.-abs(sin(p.x*1.3-p.y)),14.)*.38;
+gl_FragColor=vec4(vec3(.018+v*.8),1.);}`))
+g.linkProgram(p)
+if(g.getProgramParameter(p,g.LINK_STATUS)){g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const a=g.getAttribLocation(p,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0)
+let last=0;const draw=t=>{g.uniform2f(g.getUniformLocation(p,'r'),c.width,c.height);g.uniform1f(g.getUniformLocation(p,'t'),8+t/4500);g.drawArrays(g.TRIANGLES,0,3)}
+const size=()=>{c.width=innerWidth*.6;c.height=innerHeight*.6;g.viewport(0,0,c.width,c.height);draw(last)};addEventListener('resize',size);size()
+if(!calm)requestAnimationFrame(function f(t){if(t-last>32){last=t;draw(t)}requestAnimationFrame(f)})}}
+</script>
+</body>
+</html>
