@@ -1,7 +1,7 @@
 # Axel Keys
 
-Бесплатная программа для Windows 10 и 11: исправляет опечатки, раскладку и случайные пробелы, дописывает слова. Обновляется сама, а ваш текст не покидает компьютер.
+Бесплатная программа для Windows 10 и 11 и для Linux: исправляет опечатки, раскладку и случайные пробелы, дописывает слова. Обновляется сама, а ваш текст не покидает компьютер.
 
-**[Сайт](https://axelsadovv.github.io/axelkeys/)** · **[Скачать](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe)** · [Telegram-канал](https://t.me/AxelTech9)
+**[Сайт](https://axelsadovv.github.io/axelkeys/)** · **[Скачать для Windows](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe)** · **[для Linux](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-amd64.deb)** · [Telegram-канал](https://t.me/AxelTech9) · [TikTok](https://www.tiktok.com/@axelsadov)
 
 Условия: [LICENSE](LICENSE). Библиотеки других авторов: [THIRD-PARTY.txt](THIRD-PARTY.txt).
