@@ -40,6 +40,8 @@ h1{font-size:clamp(32px,min(4.6vw,8vh),62px);line-height:1.06;letter-spacing:-.0
 .dl.two{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 .dl.two:hover{box-shadow:inset 0 0 0 1.5px #fff}
 .note{color:#a9a9a9;font-size:14px}.note a{color:#ddd;text-underline-offset:3px}
+.with{font-size:14px;color:#c4c4c4;margin-top:clamp(8px,1.6vh,16px)}
+.with a{color:#fff;text-underline-offset:4px}
 .hint{color:#a9a9a9;font-size:13.5px;margin-top:clamp(10px,2vh,18px);max-width:37em}
 .right{display:grid;gap:clamp(10px,2vh,18px);min-width:0}
 .demo{padding:clamp(14px,2.6vh,26px) 28px;min-height:clamp(84px,15vh,130px);display:flex;align-items:center;justify-content:center;font-size:clamp(22px,min(2.7vw,5vh),36px);white-space:nowrap}
@@ -94,6 +96,7 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
     <a class="dl two" id="lin" href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-amd64.deb">Для Linux</a>
     <span class="note" id="note">Windows 10 и 11, 58 МБ<br>Linux: Ubuntu, Debian, Mint. Ещё <a href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-x86_64.rpm">Fedora</a>, <a href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-arch.pkg.tar.gz">Arch</a> и <a href="https://github.com/axelsadovv/Axel-Keys/tree/main/linux#readme" target="_blank" rel="noopener">как поставить</a></span>
    </div>
+   <p class="with"><a href="https://fuwni.github.io/" target="_blank" rel="noopener">Работает с Atoll</a>, островком для Windows. <a href="https://t.me/atollisland" target="_blank" rel="noopener">Канал Atoll</a></p>
    <p class="hint old">Стоит версия до 1.8? Запустите новую поверх неё один раз: дальше обновления придут сами, настройки останутся.</p>
    <p class="hint">Файл не подписан, поэтому Windows может показать предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
   </div>
@@ -102,9 +105,9 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
    <button class="shot glass" aria-label="Увеличить демонстрацию программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="metadata" width="1080" height="740"></video><b>Всё под вас</b><span>Стекло, свой вид, тренировка и звуки</span></button>
   </div>
  </section>
- <footer><ul><li>Пароли не читает</li><li>В играх только звук клавиш</li><li>Без рекламы и регистрации</li></ul><span>© 2026 Axel. Версия 1.9.3</span></footer>
+ <footer><ul><li>Пароли не читает</li><li>В играх только звук клавиш</li><li>Без рекламы и регистрации</li></ul><span>© 2026 Axel. Версия 1.9.4</span></footer>
 </main>
-<dialog id="big" aria-label="Демонстрация программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="none" width="1080" height="740"></video><p>Axel Keys 1.9.3</p></dialog>
+<dialog id="big" aria-label="Демонстрация программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="none" width="1080" height="740"></video><p>Axel Keys 1.9.4</p></dialog>
 <script>
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
 // phones cannot run the program: offer the link instead

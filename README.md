@@ -4,4 +4,6 @@
 
 **[Сайт](https://axelsadovv.github.io/axelkeys/)** · **[Скачать для Windows](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe)** · **[для Linux](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-amd64.deb)** · [Telegram-канал](https://t.me/AxelTech9) · [TikTok](https://www.tiktok.com/@axelsadov)
 
+Работает с [Atoll](https://fuwni.github.io/), островком для Windows от Fuwni ([канал](https://t.me/atollisland)). Он ставится отдельно.
+
 Условия: [LICENSE](LICENSE). Библиотеки других авторов: [THIRD-PARTY.txt](THIRD-PARTY.txt).
