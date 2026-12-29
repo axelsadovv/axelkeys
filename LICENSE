@@ -10,12 +10,17 @@
 - менять программу под себя и переобучать модель.
 
 Без письменного разрешения автора нельзя:
-- использовать код или его части в своих продуктах, коммерческих
-  или бесплатных;
+- использовать код, движок, модель, словари или их части в своих
+  продуктах и проектах, коммерческих или бесплатных;
+- подключать свою программу к Axel Keys и пользоваться её названием
+  и значком;
 - выкладывать, распространять или продавать программу, её изменённые
   версии и похожие программы, сделанные из этого кода (кроме форка
   для помощи проекту, см. ниже);
 - выдавать программу или код за свои, убирать имя автора и эту лицензию.
+
+Разрешение на интеграцию, коллаборацию или любое использование движка
+и модели просят через Telegram-канал автора: https://t.me/AxelTech9.
 
 В любой копии кода должны оставаться имя автора, ссылка на
 https://github.com/axelsadovv/Axel-Keys и эта лицензия.
@@ -45,12 +50,17 @@ The code. For yourself and for non-commercial purposes, you may:
 - change the program for your own use and retrain the model.
 
 Without the author's written permission you may not:
-- use the code or any part of it in your own products, commercial or free;
+- use the code, the engine, the model, the dictionaries or any part of them
+  in your own products and projects, commercial or free;
+- connect your program to Axel Keys or use its name and icon;
 - publish, distribute or sell the program, changed versions of it, or
   similar programs made from this code (except for a fork made to help the
   project, see below);
 - present the program or the code as your own, or remove the author's name
   or this license.
+
+Permission for an integration, a collaboration or any use of the engine and
+the model is asked through the author's Telegram channel: https://t.me/AxelTech9.
 
 Every copy of the code must keep the author's name, a link to
 https://github.com/axelsadovv/Axel-Keys and this license.
