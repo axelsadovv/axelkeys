@@ -1,5 +1,5 @@
-1.9.5
-https://github.com/axelsadovv/Axel-Keys/releases/download/v1.9.5/AxelKeysSetup.exe
-60574720
-0f176a7b7fb7aedc2ac1fd2f4ad563c0b2f321c4eceb058641e649cf607b8ba0
-ede96f53087aa8bf276b2ea0e9bfc2ff5555f28b790b311a1523c293426892f95f3c0a6f16e00585e0e1d508f7615bbf3480e3dd42799c664a8d2b83acdc139a
+1.9.6
+https://github.com/axelsadovv/Axel-Keys/releases/download/v1.9.6/AxelKeysSetup.exe
+60576768
+5ff9296fab6e3bfec7bdb349abe6bca7d612ebb08bc95e0497db8364b7a1cce6
+b4bc302cb8a3a1f49d8299b91363d5d15fc81843c5994d80f1e281a21fe5f939704c721dbedc0ea72ee4a0bab6caa59677c3708f8c0ce9c6b4d9dc38368f65cd
