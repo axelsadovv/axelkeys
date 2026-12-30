@@ -33,8 +33,8 @@ nav{display:flex;gap:10px}
 .mid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
 h1{font-size:clamp(32px,min(4.6vw,8vh),62px);line-height:1.06;letter-spacing:-.025em;font-weight:650;text-wrap:balance}
 .lead{color:#c4c4c4;font-size:clamp(15px,2.3vh,19px);margin:clamp(10px,2vh,20px) 0 clamp(14px,3vh,30px);max-width:33em}
-.get{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#000;border-radius:99px;padding:15px 30px;font-weight:600;font-size:17px;transition:transform .2s,box-shadow .2s;box-shadow:0 0 34px rgba(255,255,255,.2)}
+.get{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#000;border-radius:99px;padding:15px 22px;font-weight:600;font-size:17px;transition:transform .2s,box-shadow .2s;box-shadow:0 0 34px rgba(255,255,255,.2)}
 .dl:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(255,255,255,.36)}
 .dl:active{transform:none}
 .dl.two{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
@@ -94,8 +94,10 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
    <div class="get">
     <a class="dl" id="dl" href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe">Скачать для Windows</a>
     <a class="dl two" id="lin" href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-amd64.deb">Для Linux</a>
+    <a class="dl two" id="and" href="https://github.com/axelsadovv/Axel-Keys/releases/download/android-v1.3/KeyFlow.apk">Для Android</a>
     <span class="note" id="note">Windows 10 и 11, 58 МБ<br>Linux: Ubuntu, Debian, Mint. Ещё <a href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-x86_64.rpm">Fedora</a>, <a href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-arch.pkg.tar.gz">Arch</a> и <a href="https://github.com/axelsadovv/Axel-Keys/tree/main/linux#readme" target="_blank" rel="noopener">как поставить</a></span>
    </div>
+   <p class="with">Для Android: клавиатура KeyFlow на движке Axel Keys, автор <a href="https://github.com/wcatox" target="_blank" rel="noopener">Wcatox</a> (<a href="https://t.me/Wcatox" target="_blank" rel="noopener">Telegram</a>)</p>
    <p class="with"><a href="https://fuwni.github.io/" target="_blank" rel="noopener">Работает с Atoll</a>, островком для Windows. <a href="https://t.me/atollisland" target="_blank" rel="noopener">Канал Atoll</a></p>
    <p class="hint old">Стоит версия до 1.8? Запустите новую поверх неё один раз: дальше обновления придут сами, настройки останутся.</p>
    <p class="hint">Файл не подписан, поэтому Windows может показать предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
@@ -110,8 +112,12 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
 <dialog id="big" aria-label="Демонстрация программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="none" width="1080" height="740"></video><p>Axel Keys 1.9.6</p></dialog>
 <script>
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
-// phones cannot run the program: offer the link instead
-if(/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)){
+// phones cannot run the program: offer the link instead, Android gets the keyboard
+if(/Android/i.test(navigator.userAgent)){
+  const a=$('#and');a.classList.remove('two');a.textContent='Скачать для Android';$('#dl').remove();$('#lin').remove();$('#note').remove()
+  $('.lead').textContent='Для Android есть клавиатура KeyFlow на движке Axel Keys: исправляет опечатки, а ваш текст не покидает телефон.'}
+else if(/iPhone|iPad|Mobile/i.test(navigator.userAgent)){
+  $('#and').remove()
   const b=$('#dl');b.textContent='Отправить ссылку на компьютер';$('#lin').remove();$('#note').textContent='Программа для Windows и Linux'
   b.href=location.href;b.onclick=async e=>{e.preventDefault();const url=location.href.split('#')[0]
     try{if(navigator.share)await navigator.share({title:'Axel Keys',url});else{await navigator.clipboard.writeText(url);b.textContent='Ссылка скопирована'}}catch(x){if(x.name!='AbortError')$('#note').textContent=url}}}
