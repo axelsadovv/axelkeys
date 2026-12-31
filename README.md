@@ -4,7 +4,7 @@
 
 **[Сайт](https://axelsadovv.github.io/axelkeys/)** · **[Скачать для Windows](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe)** · **[для Linux](https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-amd64.deb)** · [Telegram-канал](https://t.me/AxelTech9) · [TikTok](https://www.tiktok.com/@axelsadov)
 
-Для Android есть клавиатура KeyFlow на движке Axel Keys, её делает [Wcatox](https://github.com/wcatox) ([Telegram](https://t.me/Wcatox)): **[скачать APK](https://axelsadovv.github.io/axelkeys/android.html)**.
+Для Android есть клавиатура KeyFlow на движке Axel Keys, её делает [Wcatox](https://github.com/wcatox) ([Telegram](https://t.me/Wcatox)): **[скачать APK](https://axelsadovv.github.io/axelkeys/#apk)**.
 
 Работает с [Atoll](https://fuwni.github.io/), островком для Windows от Fuwni ([канал](https://t.me/atollisland)). Он ставится отдельно.
 
