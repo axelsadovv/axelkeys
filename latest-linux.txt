@@ -1,5 +1,5 @@
-1.9.6
-https://github.com/axelsadovv/Axel-Keys/releases/download/v1.9.6/AxelKeys-linux-amd64.tar.gz
-68144137
-c321a315679ae2899c1181e5b35b0b699babffacad94a3764a8eb61ca3d1fbaa
-860051d776ac0a1af4aa4a6e9f906ade325844e328fb9103af9ac69dee30e4aa1749fce72bda95c4d6ede577662ee5cace2826906e38f70b317c3a827993f8c2
+1.9.7
+https://github.com/axelsadovv/Axel-Keys/releases/download/v1.9.7/AxelKeys-linux-amd64.tar.gz
+68146519
+231a82924dad7f2e7d187e0b3dc9d14932ecb523cd95d3372ce50e6c2ece9efe
+d2f5ba369b19d8fec98e2c98cc80616ed90417792de6137ec65e240da66e7fe5480af9fad4d21f4465e8e6c955b30edea10dc6fd1bc78e91ee5c9a7e2916e94e
