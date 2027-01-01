@@ -99,7 +99,7 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
    </div>
    <p class="with">Для Android: клавиатура KeyFlow на движке Axel Keys, автор <a href="https://github.com/wcatox" target="_blank" rel="noopener">Wcatox</a> (<a href="https://t.me/Wcatox" target="_blank" rel="noopener">Telegram</a>)</p>
    <p class="with"><a href="https://fuwni.github.io/" target="_blank" rel="noopener">Работает с Atoll</a>, островком для Windows. <a href="https://t.me/atollisland" target="_blank" rel="noopener">Канал Atoll</a></p>
-   <p class="hint old">Стоит версия до 1.8? Запустите новую поверх неё один раз: дальше обновления придут сами, настройки останутся.</p>
+   <p class="hint old">Стоит версия до 1.7.5? Запустите новую поверх неё один раз: дальше обновления придут сами, настройки останутся.</p>
    <p class="hint">Файл не подписан, поэтому Windows может показать предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
   </div>
   <div class="right">
@@ -107,9 +107,9 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
    <button class="shot glass" aria-label="Увеличить демонстрацию программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="metadata" width="1080" height="740"></video><b>Всё под вас</b><span>Стекло, свой вид, тренировка и звуки</span></button>
   </div>
  </section>
- <footer><ul><li>Пароли не читает</li><li>В играх только звук клавиш</li><li>Без рекламы и регистрации</li></ul><span>© 2026 Axel. Версия 1.9.6</span></footer>
+ <footer><ul><li>Пароли не читает</li><li>В играх только звук клавиш</li><li>Без рекламы и регистрации</li></ul><span>© 2027 Axel. Версия 1.9.7</span></footer>
 </main>
-<dialog id="big" aria-label="Демонстрация программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="none" width="1080" height="740"></video><p>Axel Keys 1.9.6</p></dialog>
+<dialog id="big" aria-label="Демонстрация программы"><video src="demo.mp4" poster="app.webp" muted loop playsinline preload="none" width="1080" height="740"></video><p>Axel Keys 1.9.7</p></dialog>
 <script>
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
 // phones cannot run the program: offer the link instead, Android gets the keyboard
@@ -124,10 +124,13 @@ else if(/iPhone|iPad|Mobile/i.test(navigator.userAgent)){
 // Android: every button downloads the newest APK for this processor; READMEs link to #apk to start it at once.
 // If GitHub refuses to answer (60 requests an hour per address), the known APK is downloaded, never a page.
 const known='https://github.com/wcatox/KeyFlow/releases/download/v1.6/KeyFlow-v1.6-',and=$('#and')
-const arch=Promise.resolve(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues(['bitness']).then(d=>d.bitness))
+const arch=Promise.resolve(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues?.(['bitness']).then(d=>d.bitness))
   .then(bitness=>bitness==='32'?'armeabi-v7a':'arm64-v8a').catch(()=>'arm64-v8a')
-const newest=arch.then(a=>fetch('https://api.github.com/repos/wcatox/KeyFlow/releases/latest',{signal:AbortSignal.timeout(5000)}).then(r=>r.json())
-  .then(release=>release.assets.find(x=>x.name.endsWith(a+'.apk')).browser_download_url).catch(()=>known+a+'.apk'))
+const newest=arch.then(async a=>{try{const response=await fetch('https://api.github.com/repos/wcatox/KeyFlow/releases/latest',{signal:globalThis.AbortSignal?.timeout?.(5000)})
+  if(!response.ok) return known+a+'.apk'
+  const release=await response.json()
+  return release.assets.find(x=>x.name.endsWith(a+'.apk'))?.browser_download_url || known+a+'.apk'
+  }catch{return known+a+'.apk'}})
 newest.then(url=>{if(and)and.href=url})
 if(location.hash==='#apk'){history.replaceState(null,'',location.pathname);newest.then(url=>location.replace(url))}
 const big=$('#big'),small=$('.shot video'),large=$('#big video')
