@@ -94,10 +94,11 @@ dialog p{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;
    <div class="get">
     <a class="dl" id="dl" href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeysSetup.exe">Скачать для Windows</a>
     <a class="dl two" id="lin" href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-amd64.deb">Для Linux</a>
-    <a class="dl two" id="and" href="https://github.com/wcatox/KeyFlow/releases/download/v1.6/KeyFlow-v1.6-arm64-v8a.apk">Для Android</a>
+    <a class="dl two" id="and" href="https://github.com/wcatox/KeyFlow/releases/latest/download/KeyFlow-arm64-v8a.apk">Для Android</a>
     <span class="note" id="note">Windows 10 и 11, 58 МБ<br>Linux: Ubuntu, Debian, Mint. Ещё <a href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-x86_64.rpm">Fedora</a>, <a href="https://github.com/axelsadovv/Axel-Keys/releases/latest/download/AxelKeys-linux-arch.pkg.tar.gz">Arch</a> и <a href="https://github.com/axelsadovv/Axel-Keys/tree/main/linux#readme" target="_blank" rel="noopener">как поставить</a></span>
    </div>
-   <p class="with">Для Android: клавиатура KeyFlow на движке Axel Keys, автор <a href="https://github.com/wcatox" target="_blank" rel="noopener">Wcatox</a> (<a href="https://t.me/Wcatox" target="_blank" rel="noopener">Telegram</a>)</p>
+   <p class="with">Для Android: клавиатура KeyFlow на движке Axel Keys, автор <a href="https://github.com/wcatox" target="_blank" rel="noopener">Wcatox</a> (<a href="https://t.me/Wcatox" target="_blank" rel="noopener">Telegram</a>). <a href="https://github.com/wcatox/KeyFlow" target="_blank" rel="noopener">Код</a> и <a href="https://t.me/keyflow_app" target="_blank" rel="noopener">канал KeyFlow</a></p>
+   <p class="hint">Кнопка даёт APK для 64-битных телефонов. <a href="https://github.com/wcatox/KeyFlow/releases/latest/download/KeyFlow-armeabi-v7a.apk">Для старых, 32-битных</a>. Стоит KeyFlow 1.6 или старее? Сначала удалите его: у приложения сменилась подпись.</p>
    <p class="with"><a href="https://fuwni.github.io/" target="_blank" rel="noopener">Работает с Atoll</a>, островком для Windows. <a href="https://t.me/atollisland" target="_blank" rel="noopener">Канал Atoll</a></p>
    <p class="hint old">Стоит версия до 1.7.5? Запустите новую поверх неё один раз: дальше обновления придут сами, настройки останутся.</p>
    <p class="hint">Файл не подписан, поэтому Windows может показать предупреждение. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
@@ -121,18 +122,14 @@ else if(/iPhone|iPad|Mobile/i.test(navigator.userAgent)){
   const b=$('#dl');b.textContent='Отправить ссылку на компьютер';$('#lin').remove();$('#note').textContent='Программа для Windows и Linux'
   b.href=location.href;b.onclick=async e=>{e.preventDefault();const url=location.href.split('#')[0]
     try{if(navigator.share)await navigator.share({title:'Axel Keys',url});else{await navigator.clipboard.writeText(url);b.textContent='Ссылка скопирована'}}catch(x){if(x.name!='AbortError')$('#note').textContent=url}}}
-// Android: every button downloads the newest APK for this processor; READMEs link to #apk to start it at once.
-// If GitHub refuses to answer (60 requests an hour per address), the known APK is downloaded, never a page.
-const known='https://github.com/wcatox/KeyFlow/releases/download/v1.6/KeyFlow-v1.6-',and=$('#and')
-const arch=Promise.resolve(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues?.(['bitness']).then(d=>d.bitness))
-  .then(bitness=>bitness==='32'?'armeabi-v7a':'arm64-v8a').catch(()=>'arm64-v8a')
-const newest=arch.then(async a=>{try{const response=await fetch('https://api.github.com/repos/wcatox/KeyFlow/releases/latest',{signal:globalThis.AbortSignal?.timeout?.(5000)})
-  if(!response.ok) return known+a+'.apk'
-  const release=await response.json()
-  return release.assets.find(x=>x.name.endsWith(a+'.apk'))?.browser_download_url || known+a+'.apk'
-  }catch{return known+a+'.apk'}})
-newest.then(url=>{if(and)and.href=url})
-if(location.hash==='#apk'){history.replaceState(null,'',location.pathname);newest.then(url=>location.replace(url))}
+// Android: the buttons are permanent links to the newest release; a 32-bit phone gets its own file.
+// Older links to #apk still start the download at once.
+const and=$('#and')
+Promise.resolve(navigator.userAgentData?.getHighEntropyValues?.(['bitness'])).then(d=>{
+  if(and&&d?.bitness==='32')and.href=and.href.replace('arm64-v8a','armeabi-v7a')}).catch(()=>{}).then(()=>{
+  if(location.hash!=='#apk')return
+  history.replaceState(null,'',location.pathname)
+  location.replace(and?and.href:'https://github.com/wcatox/KeyFlow/releases/latest/download/KeyFlow-arm64-v8a.apk')})
 const big=$('#big'),small=$('.shot video'),large=$('#big video')
 if(!calm)small.play().catch(()=>{})
 $('.shot').onclick=()=>{big.showModal();small.pause();large.currentTime=small.currentTime;large.play().catch(()=>{})}
